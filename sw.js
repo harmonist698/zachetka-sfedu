@@ -1,7 +1,7 @@
 // The build writes the content version and the complete allowlist, including every diagram.
 const scope = new URL('./', self.location);
 const cachePrefix = 'sfedu-exams-2027:' + scope.pathname + ':';
-const cacheName = cachePrefix + '10106d84b8b54e9a';
+const cacheName = cachePrefix + 'de1b07ea1a8d3cc8';
 const files = ["figures/01-ppf.png", "figures/02-market.png", "figures/03-consumer.png", "figures/04-competition.png", "figures/05-market-structures.png", "figures/06-production-costs.png", "figures/07-exam-engel.png", "figures/conflict_process.png", "figures/conflict_styles.png", "figures/culture.png", "figures/feedback.png", "figures/goals.png", "figures/integration.png", "figures/lifecycle.png", "figures/metrics.png", "figures/porter.png", "figures/seven_s.png", "figures/structures.png", "figures/structures2.png", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"].map(path => new URL(path, scope).href);
 const allowed = new Set(files);
 const home = new URL('index.html',scope).href;
@@ -14,7 +14,7 @@ self.addEventListener('install', event => {
       const response = await fetch(href, {cache:'reload',credentials:'same-origin'});
       if (!response.ok || response.type==='opaque' || new URL(response.url).origin!==scope.origin) throw Error('Not available');
       const mime=(response.headers.get('Content-Type')||'').toLowerCase();
-      if(href===home && !(await response.clone().text()).includes('name="sfedu-release" content="10106d84b8b54e9a"')) throw Error('Stale document');
+      if(href===home && !(await response.clone().text()).includes('name="sfedu-release" content="de1b07ea1a8d3cc8"')) throw Error('Stale document');
       if(href.endsWith('.png')&&!mime.startsWith('image/png')) throw Error('Invalid image');
       if(href.endsWith('webmanifest')&&!(await response.clone().json()).start_url) throw Error('Invalid manifest');
       await cache.put(href,response);
@@ -51,6 +51,6 @@ self.addEventListener('message', event => {
   event.waitUntil((async()=>{
     const entries=await (await caches.open(cacheName)).keys();
     const urls=new Set(entries.map(r=>r.url));
-    event.ports[0].postMessage({version:'10106d84b8b54e9a',ready:files.every(f=>urls.has(f)),count:urls.size});
+    event.ports[0].postMessage({version:'de1b07ea1a8d3cc8',ready:files.every(f=>urls.has(f)),count:urls.size});
   })());
 });
